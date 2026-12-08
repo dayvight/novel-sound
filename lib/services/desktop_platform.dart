@@ -1243,7 +1243,12 @@ const desktopPlayerDiagnostics = bool.fromEnvironment(
 
 class _DesktopPlayer {
   _DesktopPlayer(this.id, this.emit) {
-    video = VideoController(player);
+    video = VideoController(
+      player,
+      configuration: VideoControllerConfiguration(
+        enableHardwareAcceleration: !isMacOSDesktop,
+      ),
+    );
     requestVideoControllerFrame();
     void event(String type, dynamic value) {
       if (!disposed && !_reopening) {
